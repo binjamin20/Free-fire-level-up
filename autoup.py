@@ -2,15 +2,11 @@ import requests
 from google_play_scraper import app
 
 def AuToUpDaTE():
-    api_url = "https://auto-update-devil.vercel.app/"
-    try:
-        resp = requests.get(api_url, timeout=10)
-        resp.raise_for_status()
-        data = resp.json()
-        server_url = data["server_url"]
-        ob_version = data["latest_release_version"]
-        version = data["play_version"] 
-        return server_url, ob_version, version
-    except Exception as e:
-        print(f"Auto-update API failed: {e}")
-        sys.exit(1)
+    result = app('com.dts.freefireth', lang="fr", country='fr')
+    version = result['version']
+    r = requests.get(
+        f'https://bdversion.ggbluefox.com/live/ver.php?version={version}&lang=ar&device=android&channel=android&appstore=googleplay&region=ME&whitelist_version=1.3.0&whitelist_sp_version=1.0.0&device_name=google%20G011A&device_CPU=ARMv7%20VFPv3%20NEON%20VMH&device_GPU=Adreno%20(TM)%20640&device_mem=1993'
+    ).json()
+    url = r['server_url']
+    ob = r['latest_release_version']
+    return url, ob, version
